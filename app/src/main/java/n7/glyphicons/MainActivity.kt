@@ -8,6 +8,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -90,6 +92,9 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             N7GlyphTheme {
+                // Unfolded phones and tablets: one centred column of phone width, the ground colour fills the sides.
+                Box(Modifier.fillMaxSize().background(N7Colors.Ground), contentAlignment = Alignment.TopCenter) {
+                Box(Modifier.widthIn(max = 600.dp).fillMaxHeight()) {
                 SetupScreen(
                     onActivateToy = {
                         val intent = Intent().apply {
@@ -106,6 +111,8 @@ class MainActivity : ComponentActivity() {
                     },
                     onConfigChanged = { configStorage.saveConfig() },
                 )
+                }
+                }
             }
         }
     }
